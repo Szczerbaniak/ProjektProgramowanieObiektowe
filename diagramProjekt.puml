@@ -1,0 +1,379 @@
+@startuml
+
+class LogicContainer {
+    +getClientManager(): ClientManager&
+    +getRentManager(): RentManager&
+    +getRoomManager(): RoomManager&
+}
+
+class Address {
+    -city: string
+    -street: string
+    -postalCode: string
+}
+
+class ClientManager {
+    +getClient(personalID:string): Client[0..1]
+    +registerClient(personalID:string, firstName:string, lastName:string, address:Address, clientType: ClientType): Client
+    +unregisterClient(personalID:string): void
+    +findClients(predicate:ClientPredicate): Client[0..*]
+    +findAllClients(): Client[0..*]
+    +changeClientType(client: Client): void
+}
+
+class ClientRepository {
+    +get(personalID:string): Client[0..1]
+    +add(client:Client): void
+    +remove(client:Client): void
+    +report():string
+    +size():int
+    +findBy(predicate:ClientPredicate):Client[0..*]
+    +findAll():Client[0..*]
+}
+
+class Client {
+    -personalID: string
+    -firstName: string
+    -lastName: string
+    -address: Address
+    -numberOfRentTimes: int = 0
+
+    +getInfo(): string
+    +getFullInfo(): string
+    +setClientType(clientType:ClientTypePtr): void
+    +getNumberOfRentTimes(): int
+    +applyDiscountPrice(price:double): double
+}
+note as NoteClient
+  personalID = PESEL
+  clientType stores client privileges
+  and discount calculation strategy
+
+  applyDiscountPrice(price) delegates
+  to current ClientType and returns
+  price after discount
+end note
+Client .. NoteClient
+
+class ClientTypePolicy {
+    +calculateType(rentCount: int): ClientType
+}
+note as NotePolicy
+  Rules of promotion:
+  0-5 reservations -> Normal
+  6-10 -> Bronze
+  11-20 -> Silver
+  21-40 -> Gold
+  >40 -> Platinum
+end note
+ClientTypePolicy .. NotePolicy
+
+
+interface ClientType {
+    +getRequiredRentCount(): int
+    +applyDiscountPrice(price:double): double
+    +getInfo(): string
+}
+
+note as NoteClientType
+  Strategy for discount policy.
+  Each type can implement either:
+  - fixed percentage discount
+  - threshold-based discount logic
+
+  applyDiscountPrice(price) returns
+  final price after discount.
+end note
+ClientType .. NoteClientType
+
+class Normal {
+    +getRequiredRentCount(): int
+    +applyDiscountPrice(price:double): double
+    +getInfo(): string
+}
+
+class Bronze {
+    +getRequiredRentCount(): int
+    +applyDiscountPrice(price:double): double
+    +getInfo(): string
+}
+
+class Silver {
+    +getRequiredRentCount(): int
+    +applyDiscountPrice(price:double): double
+    +getInfo(): string
+}
+
+class Gold {
+    +getRequiredRentCount(): int
+    +applyDiscountPrice(price:double): double
+    +getInfo(): string
+}
+
+class Platinum {
+    +getRequiredRentCount(): int
+    +applyDiscountPrice(price:double): double
+    +getInfo(): string
+}
+
+note as NoteNormal
+  discount: 0%
+  price * 1.00
+end note
+Normal .. NoteNormal
+
+note as NoteBronze
+  discount: 5%
+  price * 0.95
+end note
+Bronze .. NoteBronze
+
+note as NoteSilver
+  discount: 10%
+  price * 0.90
+end note
+Silver .. NoteSilver
+
+note as NoteGold
+  discount: 15%
+  price * 0.85
+end note
+Gold .. NoteGold
+
+note as NotePlatinum
+  discount: 20%
+  price * 0.80
+end note
+Platinum .. NotePlatinum
+
+
+class RoomManager {
+    +getRoom(roomNumber:int): Room[0..1]
+    +registerRoom(roomNumber:int, basePrice:int): Room
+    +unregisterRoom(roomNumber:int): void
+    +findRooms(predicate: RoomPredicate): Room[0..*]
+    +findAllRooms(): Room[0..*]
+} 
+
+class RoomRepository {
+    +get(roomNumber:int): Room[0..1]
+    +add(room:Room): void
+    +remove(room:Room): void
+    +report():string
+    +size():int
+    +findBy(predicate:RoomPredicate):Room[0..*]
+    +findAll():Room[0..*]
+}
+
+
+abstract Room {
+    -roomNumber: unsigned int
+    -basePrice: double
+
+    +getActualRentPrice()
+    +getInfo(): string
+}
+
+class StandardRoom {
+    -numberOfBeds: int
+
+    +getActualRentPrice():int 
+    +getInfo(): string
+}
+
+class SuperiorRoom {
+    -viewType: ViewType
+
+    +getActualRentPrice():int 
+    +getInfo(): string
+}
+
+enum ViewType  {
+    street
+    garden
+    sea
+    mountain
+}
+
+abstract PremiumRoom {
+    -roomSize: double
+    -numberOfBathrooms: unsigned int
+
+    +getActualRentPrice():int 
+    +getInfo(): string
+}
+
+class DeluxeRoom {
+    -hasBalcony: bool
+
+    +getActualRentPrice():int 
+    +getInfo(): string
+}
+
+class ExclusiveRoom {
+    -hasJacuzzi: bool
+    -butlerService: bool
+
+    +getActualRentPrice():int
+    +getInfo(): string
+}
+
+note as NoteStandard
+  Room::getActualRentPrice()
+  + numberOfBeds * 10
+end note
+StandardRoom::getActualRentPrice .. NoteStandard
+
+note as NoteSuperior
+  Room::getActualRentPrice() * 1.5
+  + ViewType (fee)
+end note
+SuperiorRoom::getActualRentPrice .. NoteSuperior
+
+note as NotePremium
+  Room::getActualRentPrice() * 2.0
+end note
+PremiumRoom::getActualRentPrice .. NotePremium
+
+note as NoteDeluxe
+  PremiumRoom::getActualRentPrice()
+  + (hasBalcony ? BALCONY_FEE : 0)
+end note
+DeluxeRoom::getActualRentPrice .. NoteDeluxe
+
+note as NoteExclusive
+  PremiumRoom::getActualRentPrice()
+  + (hasJacuzzi ? JACUZZI_FEE : 0)
+  + (butlerService ? BUTLER_FEE : 0)
+end note
+ExclusiveRoom::getActualRentPrice .. NoteExclusive
+
+
+class PriceConfig <<utility>> {
+    + {static} BALCONY_FEE: double = 50.0
+    + {static} JACUZZI_FEE: double = 150.0
+    + {static} BUTLER_FEE: double = 200.0
+    + {static} VIEW_GARDEN_FEE: double = 30.0
+    + {static} VIEW_SEA_FEE: double = 100.0
+    + {static} VIEW_MOUNTAIN_FEE: double = 80.0
+}
+
+note as NotePriceConfig
+  Configuration constants for pricing.
+  Not an enum: these are numeric fees,
+  not a closed set of named options.
+end note
+PriceConfig .. NotePriceConfig
+
+
+class RentManager {
+    +getClientRents(client:Client): Rent[0..*]
+    +getRoomRent(room:Room): Rent[0..1]
+    +findRents(predicate:RentPredicate): Rent[0..*]
+    +findAllRents(): Rent[0..*]
+    +checkClientRentBalance(client:Client): double
+    +rentRoom(client: Client, room: Room, beginTime: ptime): Rent
+    +returnRoom(room: Room, endTime: ptime): void
+}
+
+note as NoteRentManager
+  Main application service for rental flow:
+  1) starts rent with current room price
+  2) closes rent and applies client discount
+end note
+RentManager .. NoteRentManager
+
+class RentRepository {
+    +get(id:unsigned int): Rent[0..1]
+    +add(rent:Rent): void
+    +remove(rent:Rent): void
+    +report():string
+    +size():int
+    +findBy(predicate:RentPredicate):Rent[0..*]
+    +findAll():Rent[0..*]
+}
+
+enum RentStatus {
+    Active
+    Finished
+}
+
+class Rent {
+    -id: unsigned int
+    -beginTime: ptime
+    -endTime: ptime [0..1]
+    -finalPrice: double
+    -status: RentStatus
+    +getRentCost(): double
+}
+
+note as NoteRentCost
+  (Duration * ActualRentPrice) * (discount value)
+
+  Stored in finalPrice so that 
+  future price changes do not 
+  alter the transaction history.
+end note
+Rent::getRentCost .. NoteRentCost
+
+
+
+LogicContainer "1" *--> "1" ClientManager
+LogicContainer "1" *--> "1" RentManager
+LogicContainer "1" *--> "1" RoomManager
+
+ClientManager "1" *--> "1" ClientRepository
+ClientManager ..> ClientPredicate
+ClientManager ..> Client
+
+ClientRepository "1" --> "0..*" Client
+ClientRepository ..> ClientPredicate
+
+Client "1" --> "1" ClientType
+Client "1" *--> "1" Address
+
+ClientManager ..> ClientTypePolicy
+ClientTypePolicy ..> ClientType : creates >
+
+ClientType <|.. Normal
+ClientType <|.. Bronze
+ClientType <|.. Silver
+ClientType <|.. Gold
+ClientType <|.. Platinum
+
+
+RoomManager ..> Room
+RoomManager ..> RoomPredicate
+RoomManager "1" *--> "1" RoomRepository
+
+RoomRepository "1" --> "0..*" Room
+RoomRepository ..> RoomPredicate
+
+Room <|-- StandardRoom
+Room <|-- SuperiorRoom
+Room <|-- PremiumRoom
+
+SuperiorRoom "1" --> "1" ViewType
+
+PremiumRoom <|-- DeluxeRoom
+PremiumRoom <|-- ExclusiveRoom
+
+DeluxeRoom ..> PriceConfig : uses
+ExclusiveRoom ..> PriceConfig : uses
+SuperiorRoom ..> PriceConfig : uses
+
+
+RentManager ..> Client
+RentManager ..> RentPredicate
+RentManager "1" *--> "1" RentRepository
+RentManager ..> Rent
+RentManager ..> Room
+
+RentRepository "1" --> "0..*" Rent
+RentRepository ..> RentPredicate
+
+Rent "0..*" --> "1" Client
+Rent "0..*" --> "1" Room
+Rent "1" --> "1" RentStatus
+
+@enduml
