@@ -1,5 +1,5 @@
 # Minimalna wersja cmake konieczna do zbudowania tego projektu
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 3.10)
 
 # Parametry konfiguracyjne platformy programistycznej i flagi kompilatora
 set(CMAKE_CXX_COMPILER g++) # g++ jako kompilator C++
@@ -7,13 +7,6 @@ set(CMAKE_C_COMPILER gcc)   # gcc jako kompilator C
 set(CMAKE_CXX_STANDARD 17)  # Standard C++ 17, bez tego parametru g++ użyje wartości domyślnej. Dla g++ od wersji 8 jest to C++14
 set(CMAKE_CXX_STANDARD_REQUIRED ON) # Określony wyżej standard C++ jest wymagany
 
-# Profil debug i maksymalny poziom debug info g3 oraz format debug info na dwarf-4 (musi być gdb w wersji 7).
-# BUILD_TYPE może być ustawiony na:
-#empty
-#Debug
-#Release
-#RelWithDebInfo
-#MinSizeRel
 add_subdirectory(library)
 
 
