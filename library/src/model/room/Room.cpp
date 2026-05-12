@@ -1,9 +1,7 @@
-#include "Room.h"
+#include "model/room/Room.h"
 
 Room::Room(unsigned int number, double price) 
     : roomNumber(number), basePrice(price) {}
-
-Room::~Room() {}
 
 double Room::getActualRentPrice() const {
     return basePrice;
