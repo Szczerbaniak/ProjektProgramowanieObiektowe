@@ -39,14 +39,14 @@ target_link_libraries (LibraryTester
 
 #dodaj test LibraryTest. Instrukcji cmake add_test może być wiele.
 #Dodatkowe parametry wpływają na szczegółowość generowanego raportu. Standardowo znajduje się on w Testing/Temporary.
-add_test(LibraryTest LibraryTester
+add_test(NAME LibraryTest COMMAND $<TARGET_FILE:LibraryTester>
         --report_level=detailed
         --log_level=all
         --color_output=yes
         )
 
 add_custom_target(check ${CMAKE_COMMAND} -E env CTEST_OUTPUT_ON_FAILURE=1 BOOST_TEST_LOG_LEVEL=all
-${CMAKE_CTEST_COMMAND} -C $<CONFIGURATION> --verbose
+${CMAKE_CTEST_COMMAND} --verbose --output-on-failure
 WORKING_DIRECTORY ${CMAKE_BINARY_DIR})
 
 

@@ -11,3 +11,11 @@ std::string Room::getInfo() const {
     return "Pokój nr: " + std::to_string(roomNumber) + 
             ", Cena bazowa: " + std::to_string(basePrice);
 }
+
+unsigned int Room::getRoomNumber() const {
+    return roomNumber;
+}
+
+double Room::getBasePrice() const {
+    return basePrice;
+}

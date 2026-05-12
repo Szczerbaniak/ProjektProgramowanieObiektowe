@@ -8,7 +8,7 @@ class StandardRoom : public Room {
         unsigned int numberOfBeds;
 
     public:
-        StandardRoom(unsigned int roomNumber, double basePrice, unsigned int numberOfBeds);
+        StandardRoom(unsigned int roomNumber, double basePrice, unsigned int numOfBeds);
 
         double getActualRentPrice() const override;
         std::string getInfo() const override;
