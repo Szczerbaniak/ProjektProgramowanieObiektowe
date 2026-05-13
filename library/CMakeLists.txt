@@ -4,6 +4,7 @@ project(Library)
 set(SOURCE_FILES
         src/model/room/Room.cpp
         src/model/room/StandardRoom.cpp
+        src/model/room/PremiumRoom.cpp
 )
 
 add_library(Library ${SOURCE_FILES})

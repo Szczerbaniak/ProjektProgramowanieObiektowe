@@ -167,8 +167,8 @@ class RoomRepository {
 
 
 abstract Room {
-    -roomNumber: unsigned int
-    -basePrice: double
+    #roomNumber: unsigned int
+    #basePrice: double
 
     +getActualRentPrice()
     +getInfo(): string
@@ -196,8 +196,8 @@ enum ViewType  {
 }
 
 abstract PremiumRoom {
-    -roomSize: double
-    -numberOfBathrooms: unsigned int
+    #roomSize: double
+    #numberOfBathrooms: unsigned int
 
     +getActualRentPrice():int 
     +getInfo(): string

@@ -1,6 +1,4 @@
 #include "model/room/StandardRoom.h"
-#include <sstream> // Konieczne do działania stringstream
-#include <iomanip> // Opcjonalne: do formatowania np. 2 miejsc po przecinku
 
 StandardRoom::StandardRoom(unsigned int roomNumber, double basePrice, unsigned int numOfBeds) : Room(roomNumber, basePrice), numberOfBeds(numOfBeds) {}
 
