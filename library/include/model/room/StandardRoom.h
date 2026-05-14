@@ -2,8 +2,8 @@
 #define STANDARDROOM_H
 
 #include "Room.h"
-#include <sstream> // Konieczne do działania stringstream
-#include <iomanip> // Opcjonalne: do formatowania np. 2 miejsc po przecinku
+#include <sstream>
+#include <iomanip>
 
 
 class StandardRoom : public Room {

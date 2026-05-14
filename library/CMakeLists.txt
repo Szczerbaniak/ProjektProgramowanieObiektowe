@@ -5,6 +5,7 @@ set(SOURCE_FILES
         src/model/room/Room.cpp
         src/model/room/StandardRoom.cpp
         src/model/room/PremiumRoom.cpp
+        src/model/room/DeluxeRoom.cpp
 )
 
 add_library(Library ${SOURCE_FILES})
@@ -23,6 +24,7 @@ include_directories(
 
 set(SOURCE_TEST_FILES
         test/unit/room/StandardRoomTest.cpp
+        test/unit/room/DeluxeRoomTest.cpp
 ) # tu w przyszłości będą dodawane pliki źródłowe testów
 
 add_executable (LibraryTester ${SOURCE_TEST_FILES})
