@@ -6,7 +6,9 @@ find_package(GTest REQUIRED)
 
 # Test sources
 set(ROOM_TEST_SOURCES
-    unit/room/RoomTest.cpp
+    unit/room/StandardRoomTest.cpp
+    unit/room/DeluxeRoomTest.cpp
+    unit/room/ExclusiveRoomTest.cpp
 )
 
 # Create test executable
