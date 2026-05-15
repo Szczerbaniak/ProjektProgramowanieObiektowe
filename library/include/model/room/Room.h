@@ -35,7 +35,16 @@ public:
      */
     virtual std::string getInfo() const;
 
+    /**
+     * Get room number identifier.
+     * @return room number
+     */
     unsigned int getRoomNumber() const;
+
+    /**
+     * Get room base price before surcharges.
+     * @return base price
+     */
     double getBasePrice() const;
 };
 

@@ -10,12 +10,19 @@ double ExclusiveRoom::getActualRentPrice() const{
     (butlerService ? PriceConfig::BUTLER_FEE : 0);
 }
 
+bool ExclusiveRoom::getHasJaccuzzi() const {
+    return hasJaccuzzi;
+}
+
+bool ExclusiveRoom::getButlerService() const {
+    return butlerService;
+}
+
 std::string ExclusiveRoom::getInfo() const {
     std::stringstream ss;
     ss << PremiumRoom::getInfo();
-    ss << hasJaccuzzi ? "" : " nie ";
-    ss << " posiada jaccuzzi";
-    ss << butlerService ? "" : " nie ";
-    ss << " posiada serwisu";
+    ss << (hasJaccuzzi ? " posiada " : " nie posiada ") << "jaccuzzi, ";
+    ss << (butlerService ? " posiada " : " nie posiada ") << "butler service";
+    
     return ss.str();
 }

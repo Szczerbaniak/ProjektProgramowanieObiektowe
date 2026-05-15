@@ -185,6 +185,7 @@ class SuperiorRoom {
     -viewType: ViewType
 
     +getActualRentPrice():int 
+  +getViewType(): ViewType
     +getInfo(): string
 }
 
@@ -207,6 +208,7 @@ class DeluxeRoom {
     -hasBalcony: bool
 
     +getActualRentPrice():int 
+  +getHasBalcony(): bool
     +getInfo(): string
 }
 
@@ -215,6 +217,8 @@ class ExclusiveRoom {
     -butlerService: bool
 
     +getActualRentPrice():int
+  +getHasJaccuzzi(): bool
+  +getButlerService(): bool
     +getInfo(): string
 }
 

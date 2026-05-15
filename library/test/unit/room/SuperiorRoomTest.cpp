@@ -55,17 +55,12 @@ BOOST_AUTO_TEST_CASE(GetInfoContainsRoomNumber) {
     BOOST_REQUIRE_NE(info.find("207"), std::string::npos);
 }
 
-BOOST_AUTO_TEST_CASE(GetInfoContainsComputedPrice) {
-    SuperiorRoom room(208, 200.0, ViewType::mountain);
-    std::string info = room.getInfo();
+BOOST_AUTO_TEST_CASE(GetViewTypeReturnsConstructorValue) {
+    SuperiorRoom roomStreet(209, 150.0, ViewType::street);
+    SuperiorRoom roomSea(210, 150.0, ViewType::sea);
 
-    BOOST_REQUIRE(!info.empty());
-    double expectedPrice = room.getActualRentPrice();
-    std::stringstream ss;
-    ss << std::fixed << std::setprecision(2) << expectedPrice;
-    std::string priceStr = ss.str();
-    
-    BOOST_REQUIRE_NE(info.find(std::to_string(208)), std::string::npos);
+    BOOST_REQUIRE(roomStreet.getViewType() == ViewType::street);
+    BOOST_REQUIRE(roomSea.getViewType() == ViewType::sea);
 }
 
 // Edge case tests
@@ -117,14 +112,17 @@ BOOST_AUTO_TEST_CASE(EdgeCase_FractionalPriceAllViewTypes) {
 }
 
 BOOST_AUTO_TEST_CASE(EdgeCase_InfoContainsViewType) {
+    SuperiorRoom room_street(313, 150.0, ViewType::street);
     SuperiorRoom room_garden(310, 150.0, ViewType::garden);
     SuperiorRoom room_sea(311, 150.0, ViewType::sea);
     SuperiorRoom room_mountain(312, 150.0, ViewType::mountain);
 
+    std::string info_street = room_street.getInfo();
     std::string info_garden = room_garden.getInfo();
     std::string info_sea = room_sea.getInfo();
     std::string info_mountain = room_mountain.getInfo();
 
+    BOOST_REQUIRE_NE(info_street.find("street"), std::string::npos);
     BOOST_REQUIRE_NE(info_garden.find("garden"), std::string::npos);
     BOOST_REQUIRE_NE(info_sea.find("sea"), std::string::npos);
     BOOST_REQUIRE_NE(info_mountain.find("mountain"), std::string::npos);

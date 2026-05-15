@@ -38,10 +38,16 @@ public:
     double getActualRentPrice() const override;
 
     /**
+     * @brief Check whether room has a balcony.
+     * @return true when room has balcony
+     */
+    bool getHasBalcony() const;
+
+    /**
      * @brief Get descriptive information about the room.
      *
      * Returns a string containing base room info (from `PremiumRoom`), the
-     * type (`Deluxe`), balcony presence 
+     * type (`Deluxe`) and balcony presence.
      * @return std::string descriptive room information
      */
     std::string getInfo() const override;

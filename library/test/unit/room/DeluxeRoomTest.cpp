@@ -34,6 +34,14 @@ BOOST_AUTO_TEST_CASE(GetInfoContainsRoomNumberAndComputedPrice) {
     BOOST_REQUIRE_NE(info.find(std::to_string(404)), std::string::npos);
 }
 
+BOOST_AUTO_TEST_CASE(GetHasBalconyReturnsConstructorFlag) {
+    DeluxeRoom withBalcony(405, 120.0, 24.0, 1, true);
+    DeluxeRoom withoutBalcony(406, 120.0, 24.0, 1, false);
+
+    BOOST_REQUIRE_EQUAL(withBalcony.getHasBalcony(), true);
+    BOOST_REQUIRE_EQUAL(withoutBalcony.getHasBalcony(), false);
+}
+
 // Edge case tests
 BOOST_AUTO_TEST_CASE(EdgeCase_VerySmallRoomSize) {
     DeluxeRoom room(505, 200.0, 0.1, 1, false);

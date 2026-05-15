@@ -1,6 +1,10 @@
 #ifndef PRICECONFIG_H
 #define PRICECONFIG_H
 
+/**
+ * @class PriceConfig
+ * @brief Utility class storing pricing constants used by room types.
+ */
 class PriceConfig {
 public:
     static constexpr double BALCONY_FEE = 50.0;

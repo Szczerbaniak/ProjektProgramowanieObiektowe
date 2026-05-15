@@ -8,11 +8,15 @@ double DeluxeRoom::getActualRentPrice() const {
     return PremiumRoom::getActualRentPrice() + (hasBalcony ? PriceConfig::BALCONY_FEE : 0);
 }
 
+bool DeluxeRoom::getHasBalcony() const {
+    return hasBalcony;
+}
+
 std::string DeluxeRoom::getInfo() const {
     std::stringstream ss;
     ss << PremiumRoom::getInfo();
-    ss << hasBalcony ? " posiada pokoj" : " nie posiada pokoju ";
-    ss << " typ: Deluxe";
-
+    ss << (hasBalcony ? " posiada " : " nie posiada ") << "balkon, ";
+    ss << "typ: Deluxe";
+    
     return ss.str();
 }

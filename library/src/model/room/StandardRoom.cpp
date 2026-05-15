@@ -10,9 +10,8 @@ std::string StandardRoom::getInfo() const {
     std::stringstream ss;
     ss << Room::getInfo();
 
-    ss << "Typ: Standard"
-       << "Lozka: " << numberOfBeds
-       << "Cena: " << std::fixed << std::setprecision(2) << getActualRentPrice();
-
+    ss << " Typ: Standard, "
+    << "Lozka: " << numberOfBeds << ", "
+    << "Cena: " << std::fixed << std::setprecision(2) << getActualRentPrice();
     return ss.str();
 }

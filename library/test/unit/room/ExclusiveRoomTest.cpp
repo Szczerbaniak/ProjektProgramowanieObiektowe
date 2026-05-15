@@ -48,6 +48,16 @@ BOOST_AUTO_TEST_CASE(GetInfoContainsComputedPriceAndFlags) {
     BOOST_REQUIRE_NE(info.find(std::to_string(666)), std::string::npos);
 }
 
+BOOST_AUTO_TEST_CASE(GettersReturnConstructorFlags) {
+    ExclusiveRoom roomA(667, 200.0, 30.0, 1, true, false);
+    ExclusiveRoom roomB(668, 200.0, 30.0, 1, false, true);
+
+    BOOST_REQUIRE_EQUAL(roomA.getHasJaccuzzi(), true);
+    BOOST_REQUIRE_EQUAL(roomA.getButlerService(), false);
+    BOOST_REQUIRE_EQUAL(roomB.getHasJaccuzzi(), false);
+    BOOST_REQUIRE_EQUAL(roomB.getButlerService(), true);
+}
+
 // Edge case tests
 BOOST_AUTO_TEST_CASE(EdgeCase_LargePriceWithAllFeatures) {
     ExclusiveRoom room(777, 10000.0, 200.0, 10, true, true);
