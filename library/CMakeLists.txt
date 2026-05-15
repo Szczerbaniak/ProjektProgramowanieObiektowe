@@ -7,6 +7,8 @@ set(SOURCE_FILES
         src/model/room/PremiumRoom.cpp
         src/model/room/DeluxeRoom.cpp
         src/model/room/ExclusiveRoom.cpp
+        src/model/room/SuperiorRoom.cpp
+
 )
 
 add_library(Library ${SOURCE_FILES})
@@ -27,6 +29,7 @@ set(SOURCE_TEST_FILES
         test/unit/room/StandardRoomTest.cpp
         test/unit/room/DeluxeRoomTest.cpp
         test/unit/room/ExclusiveRoomTest.cpp
+        test/unit/room/SuperiorRoomTest.cpp
 
 ) # tu w przyszłości będą dodawane pliki źródłowe testów
 

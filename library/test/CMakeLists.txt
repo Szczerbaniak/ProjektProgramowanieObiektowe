@@ -9,6 +9,7 @@ set(ROOM_TEST_SOURCES
     unit/room/StandardRoomTest.cpp
     unit/room/DeluxeRoomTest.cpp
     unit/room/ExclusiveRoomTest.cpp
+    unit/room/SuperiorRoomTest.cpp
 )
 
 # Create test executable
