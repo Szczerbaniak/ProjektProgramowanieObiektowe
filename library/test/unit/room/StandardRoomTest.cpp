@@ -56,4 +56,33 @@ BOOST_AUTO_TEST_CASE(GetInfoContainsStandardTypeAndComputedPrice) {
     BOOST_REQUIRE_NE(info.find("Cena: 140.00"), std::string::npos);
 }
 
+// Edge case tests
+BOOST_AUTO_TEST_CASE(EdgeCase_VeryLargeBedCount) {
+    StandardRoom room(808, 100.0, 100);
+
+    double expected = 100.0 + (100 * 10);
+    BOOST_REQUIRE_CLOSE(room.getActualRentPrice(), expected, 0.001);
+}
+
+BOOST_AUTO_TEST_CASE(EdgeCase_VerySmallBasePrice) {
+    StandardRoom room(909, 0.01, 5);
+
+    double expected = 0.01 + (5 * 10);
+    BOOST_REQUIRE_CLOSE(room.getActualRentPrice(), expected, 0.001);
+}
+
+BOOST_AUTO_TEST_CASE(EdgeCase_OneBedSurcharge) {
+    StandardRoom room(1010, 150.0, 1);
+
+    double expected = 150.0 + (1 * 10);
+    BOOST_REQUIRE_CLOSE(room.getActualRentPrice(), expected, 0.001);
+}
+
+BOOST_AUTO_TEST_CASE(EdgeCase_LargeBasePriceWithBeds) {
+    StandardRoom room(1111, 9999.99, 7);
+
+    double expected = 9999.99 + (7 * 10);
+    BOOST_REQUIRE_CLOSE(room.getActualRentPrice(), expected, 0.001);
+}
+
 BOOST_AUTO_TEST_SUITE_END()

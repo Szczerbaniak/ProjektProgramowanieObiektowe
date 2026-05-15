@@ -48,4 +48,47 @@ BOOST_AUTO_TEST_CASE(GetInfoContainsComputedPriceAndFlags) {
     BOOST_REQUIRE_NE(info.find(std::to_string(666)), std::string::npos);
 }
 
+// Edge case tests
+BOOST_AUTO_TEST_CASE(EdgeCase_LargePriceWithAllFeatures) {
+    ExclusiveRoom room(777, 10000.0, 200.0, 10, true, true);
+
+    double expected = 10000.0 * 2.0 + PriceConfig::JACUZZI_FEE + PriceConfig::BUTLER_FEE;
+    BOOST_REQUIRE_CLOSE(room.getActualRentPrice(), expected, 0.001);
+}
+
+BOOST_AUTO_TEST_CASE(EdgeCase_MinimalPriceWithAllFeatures) {
+    ExclusiveRoom room(888, 0.01, 10.0, 0, true, true);
+
+    double expected = 0.01 * 2.0 + PriceConfig::JACUZZI_FEE + PriceConfig::BUTLER_FEE;
+    BOOST_REQUIRE_CLOSE(room.getActualRentPrice(), expected, 0.001);
+}
+
+BOOST_AUTO_TEST_CASE(EdgeCase_FractionalPriceWithJacuzziOnly) {
+    ExclusiveRoom room(999, 123.456, 35.5, 2, true, false);
+
+    double expected = 123.456 * 2.0 + PriceConfig::JACUZZI_FEE;
+    BOOST_REQUIRE_CLOSE(room.getActualRentPrice(), expected, 0.001);
+}
+
+BOOST_AUTO_TEST_CASE(EdgeCase_FractionalPriceWithButlerOnly) {
+    ExclusiveRoom room(1010, 234.567, 42.0, 3, false, true);
+
+    double expected = 234.567 * 2.0 + PriceConfig::BUTLER_FEE;
+    BOOST_REQUIRE_CLOSE(room.getActualRentPrice(), expected, 0.001);
+}
+
+BOOST_AUTO_TEST_CASE(EdgeCase_ZeroBathroomsWithBothFeatures) {
+    ExclusiveRoom room(1111, 500.0, 80.0, 0, true, true);
+
+    double expected = 500.0 * 2.0 + PriceConfig::JACUZZI_FEE + PriceConfig::BUTLER_FEE;
+    BOOST_REQUIRE_CLOSE(room.getActualRentPrice(), expected, 0.001);
+}
+
+BOOST_AUTO_TEST_CASE(EdgeCase_VerySmallRoomWithAllFeatures) {
+    ExclusiveRoom room(1212, 350.0, 0.5, 1, true, true);
+
+    double expected = 350.0 * 2.0 + PriceConfig::JACUZZI_FEE + PriceConfig::BUTLER_FEE;
+    BOOST_REQUIRE_CLOSE(room.getActualRentPrice(), expected, 0.001);
+}
+
 BOOST_AUTO_TEST_SUITE_END()
