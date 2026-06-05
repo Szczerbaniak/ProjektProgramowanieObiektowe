@@ -8,7 +8,28 @@ set(SOURCE_FILES
         src/model/room/DeluxeRoom.cpp
         src/model/room/ExclusiveRoom.cpp
         src/model/room/SuperiorRoom.cpp
-
+        src/model/client/Address.cpp
+        src/model/client/Client.cpp
+        include/model/client/Client.h
+        src/model/client/ClientType.cpp
+        include/model/client/ClientType.h
+        src/model/client/Normal.cpp
+        include/model/client/Normal.h
+        src/model/client/Bronze.cpp
+        include/model/client/Bronze.h
+        src/model/client/Silver.cpp
+        include/model/client/Silver.h
+        src/model/client/Gold.cpp
+        include/model/client/Gold.h
+        src/model/client/Platinum.cpp
+        include/model/client/Platinum.h
+        src/model/client/ClientTypePolicy.cpp
+        include/model/client/ClientTypePolicy.h
+        src/model/client/ClientRepository.cpp
+        include/model/client/ClientRepository.h
+        src/model/client/ClientManager.cpp
+        include/model/client/ClientManager.h
+        include/model/client/typedefs.h
 )
 
 add_library(Library ${SOURCE_FILES})
@@ -30,7 +51,34 @@ set(SOURCE_TEST_FILES
         test/unit/room/DeluxeRoomTest.cpp
         test/unit/room/ExclusiveRoomTest.cpp
         test/unit/room/SuperiorRoomTest.cpp
-
+        test/unit/client/ClientTypeTest.cpp
+        test/unit/client/AddressTest.cpp
+        test/unit/client/ClientTest.cpp
+        test/unit/client/ClientTypePolicyTest.cpp
+        test/unit/client/ClientRepositoryTest.cpp
+        test/unit/client/ClientManagerTest.cpp
+        src/model/client/Address.cpp
+        src/model/client/Client.cpp
+        include/model/client/Client.h
+        src/model/client/ClientType.cpp
+        include/model/client/ClientType.h
+        src/model/client/Normal.cpp
+        include/model/client/Normal.h
+        src/model/client/Bronze.cpp
+        include/model/client/Bronze.h
+        src/model/client/Silver.cpp
+        include/model/client/Silver.h
+        src/model/client/Gold.cpp
+        include/model/client/Gold.h
+        src/model/client/Platinum.cpp
+        include/model/client/Platinum.h
+        src/model/client/ClientTypePolicy.cpp
+        include/model/client/ClientTypePolicy.h
+        src/model/client/ClientRepository.cpp
+        include/model/client/ClientRepository.h
+        src/model/client/ClientManager.cpp
+        include/model/client/ClientManager.h
+        include/model/client/typedefs.h
 ) # tu w przyszłości będą dodawane pliki źródłowe testów
 
 add_executable (LibraryTester ${SOURCE_TEST_FILES})
