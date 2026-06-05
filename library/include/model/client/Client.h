@@ -75,6 +75,11 @@ public:
     int getNumberOfRentTimes();
 
     /**
+     * @brief Increments the number of rents by one.
+     */
+    void incrementRentCount();
+
+    /**
      * @brief Apply the client's discount to a price.
      * @param price The original price.
      * @return double The price after the discount.

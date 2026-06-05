@@ -20,6 +20,10 @@ int Client::getNumberOfRentTimes() {
     return numberOfRentTimes;
 }
 
+void Client::incrementRentCount() {
+    numberOfRentTimes++;
+}
+
 double Client::applyDiscountPrice(double price) {
     return clientTypePtr->applyDiscountPrice(price);
 }

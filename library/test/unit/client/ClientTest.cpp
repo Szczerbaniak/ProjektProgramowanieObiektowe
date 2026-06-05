@@ -34,10 +34,17 @@ BOOST_AUTO_TEST_CASE(ConstructorWithVariablesTest) {
     BOOST_REQUIRE_CLOSE(client.applyDiscountPrice(100.0), 100.0, 0.001);
 }
 
+BOOST_AUTO_TEST_CASE(IncrementRentCountTest) {
+    Client client("123456789", "Jan", "Kowalski", *address, 5, clientType);
 
+    BOOST_REQUIRE_EQUAL(client.getNumberOfRentTimes(), 5);
 
+    client.incrementRentCount();
+    BOOST_REQUIRE_EQUAL(client.getNumberOfRentTimes(), 6);
 
-
+    client.incrementRentCount();
+    BOOST_REQUIRE_EQUAL(client.getNumberOfRentTimes(), 7);
+}
 
 BOOST_AUTO_TEST_CASE(ConstructorWithInlineCreationTest) {
 
