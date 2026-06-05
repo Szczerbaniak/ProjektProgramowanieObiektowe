@@ -2,7 +2,7 @@
 #include <vector>
 #include <string>
 
-class Room; 
+class Room;
 
 class RoomPredicate {
 public:

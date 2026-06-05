@@ -9,6 +9,7 @@ set(SOURCE_FILES
         src/model/room/ExclusiveRoom.cpp
         src/model/room/SuperiorRoom.cpp
         src/model/room/RoomRepository.cpp
+        src/model/room/RoomManager.cpp
 
 )
 
@@ -32,6 +33,7 @@ set(SOURCE_TEST_FILES
         test/unit/room/ExclusiveRoomTest.cpp
         test/unit/room/SuperiorRoomTest.cpp
         test/unit/room/RoomRepositoryTest.cpp
+        test/unit/room/RoomManagerTest.cpp
 
 ) # tu w przyszłości będą dodawane pliki źródłowe testów
 
