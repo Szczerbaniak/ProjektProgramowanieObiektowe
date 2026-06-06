@@ -42,6 +42,7 @@ class Client {
     +getFullInfo(): string
     +setClientType(clientType:ClientTypePtr): void
     +getNumberOfRentTimes(): int
+    +incrementRentCount(): void
     +applyDiscountPrice(price:double): double
 }
 note as NoteClient
