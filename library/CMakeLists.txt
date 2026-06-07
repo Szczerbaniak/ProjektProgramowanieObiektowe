@@ -8,6 +8,8 @@ set(SOURCE_FILES
         src/model/room/DeluxeRoom.cpp
         src/model/room/ExclusiveRoom.cpp
         src/model/room/SuperiorRoom.cpp
+        src/model/room/RoomRepository.cpp
+        src/model/room/RoomManager.cpp
         src/model/client/Address.cpp
         src/model/client/Client.cpp
         include/model/client/Client.h
@@ -51,6 +53,11 @@ set(SOURCE_TEST_FILES
         test/unit/room/DeluxeRoomTest.cpp
         test/unit/room/ExclusiveRoomTest.cpp
         test/unit/room/SuperiorRoomTest.cpp
+<<<<<<< HEAD
+        test/unit/room/RoomRepositoryTest.cpp
+        test/unit/room/RoomManagerTest.cpp
+
+=======
         test/unit/client/ClientTypeTest.cpp
         test/unit/client/AddressTest.cpp
         test/unit/client/ClientTest.cpp
@@ -79,6 +86,7 @@ set(SOURCE_TEST_FILES
         src/model/client/ClientManager.cpp
         include/model/client/ClientManager.h
         include/model/client/typedefs.h
+>>>>>>> main
 ) # tu w przyszłości będą dodawane pliki źródłowe testów
 
 add_executable (LibraryTester ${SOURCE_TEST_FILES})
