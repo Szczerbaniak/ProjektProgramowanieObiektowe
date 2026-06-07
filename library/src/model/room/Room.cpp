@@ -8,7 +8,7 @@ double Room::getActualRentPrice() const {
 }
 
 std::string Room::getInfo() const {
-    return "Pokój nr: " + std::to_string(roomNumber) + 
+    return "Pokój nr: " + std::to_string(roomNumber) +
             ", Cena bazowa: " + std::to_string(basePrice);
 }
 

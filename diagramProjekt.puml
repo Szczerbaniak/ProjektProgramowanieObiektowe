@@ -1,5 +1,15 @@
 @startuml
 
+hide empty members
+class "typedefs" as Typedefs {
+  +ClientPtr = shared_ptr<Client>
+  +ClientPredicate = function<bool(ClientPtr)>
+  +RoomPtr = shared_ptr<Room>
+  +RoomPredicate = function<bool(RoomPtr)>
+  +RentPtr = shared_ptr<Rent>
+  +RentPredicate = function<bool(RentPtr)>
+}
+
 class LogicContainer {
     +getClientManager(): ClientManager&
     +getRentManager(): RentManager&
@@ -13,22 +23,22 @@ class Address {
 }
 
 class ClientManager {
-    +getClient(personalID:string): Client[0..1]
-    +registerClient(personalID:string, firstName:string, lastName:string, address:Address, clientType: ClientType): Client
+    +getClient(personalID:string): ClientPtr
+    +registerClient(personalID:string, firstName:string, lastName:string, address:Address, clientType: ClientTypePtr): ClientPtr
     +unregisterClient(personalID:string): void
-    +findClients(predicate:ClientPredicate): Client[0..*]
-    +findAllClients(): Client[0..*]
-    +changeClientType(client: Client): void
+    +findClients(predicate:ClientPredicate): ClientPtr[0..*]
+    +findAllClients(): ClientPtr[0..*]
+    +changeClientType(client: ClientPtr): void
 }
 
 class ClientRepository {
-    +get(personalID:string): Client[0..1]
-    +add(client:Client): void
-    +remove(client:Client): void
+    +get(personalID:string): ClientPtr
+    +add(client:ClientPtr): void
+    +remove(client:ClientPtr): void
     +report():string
     +size():int
-    +findBy(predicate:ClientPredicate):Client[0..*]
-    +findAll():Client[0..*]
+    +findBy(predicate:ClientPredicate):ClientPtr[0..*]
+    +findAll():ClientPtr[0..*]
 }
 
 class Client {
@@ -57,7 +67,7 @@ end note
 Client .. NoteClient
 
 class ClientTypePolicy {
-    +calculateType(rentCount: int): ClientType
+    +calculateType(rentCount: int): ClientTypePtr
 }
 note as NotePolicy
   Rules of promotion:
@@ -149,21 +159,21 @@ Platinum .. NotePlatinum
 
 
 class RoomManager {
-    +getRoom(roomNumber:int): Room[0..1]
-    +registerRoom(roomNumber:int, basePrice:int): Room
+    +getRoom(roomNumber:int): RoomPtr
+    +registerRoom(roomNumber:int, basePrice:int): RoomPtr
     +unregisterRoom(roomNumber:int): void
-    +findRooms(predicate: RoomPredicate): Room[0..*]
-    +findAllRooms(): Room[0..*]
+    +findRooms(predicate: RoomPredicate): RoomPtr[0..*]
+    +findAllRooms(): RoomPtr[0..*]
 } 
 
 class RoomRepository {
-    +get(roomNumber:int): Room[0..1]
-    +add(room:Room): void
-    +remove(room:Room): void
+    +get(roomNumber:int): RoomPtr
+    +add(room:RoomPtr): void
+    +remove(room:RoomPtr): void
     +report():string
     +size():int
-    +findBy(predicate:RoomPredicate):Room[0..*]
-    +findAll():Room[0..*]
+    +findBy(predicate:RoomPredicate):RoomPtr[0..*]
+    +findAll():RoomPtr[0..*]
 }
 
 
@@ -272,13 +282,13 @@ PriceConfig .. NotePriceConfig
 
 
 class RentManager {
-    +getClientRents(client:Client): Rent[0..*]
-    +getRoomRent(room:Room): Rent[0..1]
-    +findRents(predicate:RentPredicate): Rent[0..*]
-    +findAllRents(): Rent[0..*]
-    +checkClientRentBalance(client:Client): double
-    +rentRoom(client: Client, room: Room, beginTime: ptime): Rent
-    +returnRoom(room: Room, endTime: ptime): void
+    +getClientRents(client:ClientPtr): RentPtr[0..*]
+    +getRoomRent(room:RoomPtr): RentPtr[0..1]
+    +findRents(predicate:RentPredicate): RentPtr[0..*]
+    +findAllRents(): RentPtr[0..*]
+    +checkClientRentBalance(client:ClientPtr): double
+    +rentRoom(client: ClientPtr, room: RoomPtr, beginTime: ptime): RentPtr
+    +returnRoom(room: RoomPtr, endTime: ptime): void
 }
 
 note as NoteRentManager
@@ -289,13 +299,13 @@ end note
 RentManager .. NoteRentManager
 
 class RentRepository {
-    +get(id:unsigned int): Rent[0..1]
-    +add(rent:Rent): void
-    +remove(rent:Rent): void
+    +get(id:unsigned int): RentPtr
+    +add(rent:RentPtr): void
+    +remove(rent:RentPtr): void
     +report():string
     +size():int
-    +findBy(predicate:RentPredicate):Rent[0..*]
-    +findAll():Rent[0..*]
+    +findBy(predicate:RentPredicate):RentPtr[0..*]
+    +findAll():RentPtr[0..*]
 }
 
 enum RentStatus {
@@ -309,7 +319,15 @@ class Rent {
     -endTime: ptime [0..1]
     -finalPrice: double
     -status: RentStatus
+    +getId(): unsigned int
+    +getClient(): ClientPtr
+    +getRoom(): RoomPtr
+    +getBeginTime(): ptime
+    +getEndTime(): ptime
+    +getStatus(): RentStatus
     +getRentCost(): double
+    +endRent(endTime: ptime): void
+    +getInfo(): string
 }
 
 note as NoteRentCost
