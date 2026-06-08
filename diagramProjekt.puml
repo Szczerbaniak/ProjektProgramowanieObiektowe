@@ -5,55 +5,63 @@ class "typedefs" as Typedefs {
   +ClientPtr = shared_ptr<Client>
   +ClientPredicate = function<bool(ClientPtr)>
   +RoomPtr = shared_ptr<Room>
-  +RoomPredicate = function<bool(RoomPtr)>
   +RentPtr = shared_ptr<Rent>
-  +RentPredicate = function<bool(RentPtr)>
+  +RentPredicate = function<bool(const RentPtr &)>
+  +ClientTypePtr = shared_ptr<ClientType>
+}
+
+class RoomPredicate {
+  +operator()(room: const Room&) : bool {abstract const}
 }
 
 class LogicContainer {
-    +getClientManager(): ClientManager&
-    +getRentManager(): RentManager&
-    +getRoomManager(): RoomManager&
+  +getClientManager(): ClientManager&
+  +getRentManager(): RentManager&
+  +getRoomManager(): RoomManager&
 }
 
 class Address {
-    -city: string
-    -street: string
-    -postalCode: string
+  -city: string
+  -street: string
+  -postalCode: string
 }
 
 class ClientManager {
-    +getClient(personalID:string): ClientPtr
-    +registerClient(personalID:string, firstName:string, lastName:string, address:Address, clientType: ClientTypePtr): ClientPtr
-    +unregisterClient(personalID:string): void
-    +findClients(predicate:ClientPredicate): ClientPtr[0..*]
-    +findAllClients(): ClientPtr[0..*]
-    +changeClientType(client: ClientPtr): void
+  +getClient(personalID:string) : ClientPtr {const}
+  +registerClient(personalID:string, firstName:string, lastName:string, address:Address, clientType: ClientTypePtr) : ClientPtr
+  +unregisterClient(personalID:string) : void
+  +findClients(predicate:ClientPredicate) : ClientPtr[0..*] {const}
+  +findAllClients() : ClientPtr[0..*] {const}
+  +changeClientType(client: ClientPtr) : void
 }
 
 class ClientRepository {
-    +get(personalID:string): ClientPtr
-    +add(client:ClientPtr): void
-    +remove(client:ClientPtr): void
-    +report():string
-    +size():int
-    +findBy(predicate:ClientPredicate):ClientPtr[0..*]
-    +findAll():ClientPtr[0..*]
+  +get(personalID:string) : ClientPtr {const}
+  +add(client:ClientPtr) : void
+  +remove(client:ClientPtr) : void
+  +report() : string {const}
+  +size() : int {const}
+  +findBy(predicate:ClientPredicate) : ClientPtr[0..*] {const}
+  +findAll() : ClientPtr[0..*] {const}
 }
 
 class Client {
-    -personalID: string
-    -firstName: string
-    -lastName: string
-    -address: Address
-    -numberOfRentTimes: int = 0
+  -personalID: string
+  -firstName: string
+  -lastName: string
+  -address: Address
+  -numberOfRentTimes: int = 0
+  -clientTypePtr: ClientTypePtr
 
-    +getInfo(): string
-    +getFullInfo(): string
-    +setClientType(clientType:ClientTypePtr): void
-    +getNumberOfRentTimes(): int
-    +incrementRentCount(): void
-    +applyDiscountPrice(price:double): double
+  +getInfo(): string {const}
+  +getFullInfo(): string {const}
+  +setClientType(clientType:ClientTypePtr): void
+  +getNumberOfRentTimes(): int {const}
+  +incrementRentCount(): void
+  +applyDiscountPrice(price:double): double
+  +getPersonalId(): string {const}
+  +getFirstName(): string {const}
+  +getLastName(): string {const}
 }
 note as NoteClient
   personalID = PESEL
@@ -67,7 +75,7 @@ end note
 Client .. NoteClient
 
 class ClientTypePolicy {
-    +calculateType(rentCount: int): ClientTypePtr
+  +calculateType(rentCount: int): ClientTypePtr {static}
 }
 note as NotePolicy
   Rules of promotion:
@@ -159,45 +167,47 @@ Platinum .. NotePlatinum
 
 
 class RoomManager {
-    +getRoom(roomNumber:int): RoomPtr
-    +registerRoom(roomNumber:int, basePrice:int): RoomPtr
-    +unregisterRoom(roomNumber:int): void
-    +findRooms(predicate: RoomPredicate): RoomPtr[0..*]
-    +findAllRooms(): RoomPtr[0..*]
+  +getRoom(roomNumber:unsigned int) : RoomPtr {const}
+  +registerRoom(roomNumber:unsigned int, basePrice:double) : RoomPtr
+  +unregisterRoom(roomNumber:unsigned int) : void
+  +findRooms(predicate: RoomPredicate) : RoomPtr[0..*] {const}
+  +findAllRooms() : RoomPtr[0..*] {const}
 } 
 
 class RoomRepository {
-    +get(roomNumber:int): RoomPtr
-    +add(room:RoomPtr): void
-    +remove(room:RoomPtr): void
-    +report():string
-    +size():int
-    +findBy(predicate:RoomPredicate):RoomPtr[0..*]
-    +findAll():RoomPtr[0..*]
+  +get(roomNumber:unsigned int) : RoomPtr {const}
+  +add(room:RoomPtr) : void
+  +remove(room:Room) : void
+  +report() : string {const}
+  +size() : size_t {const}
+  +findBy(predicate:RoomPredicate) : RoomPtr[0..*] {const}
+  +findAll() : RoomPtr[0..*] {const}
 }
 
 
 abstract Room {
-    #roomNumber: unsigned int
-    #basePrice: double
+  #roomNumber: unsigned int
+  #basePrice: double
 
-    +getActualRentPrice()
-    +getInfo(): string
+  +getActualRentPrice(): double {const}
+  +getInfo(): string {const}
+  +getRoomNumber(): unsigned int {const}
+  +getBasePrice(): double {const}
 }
 
 class StandardRoom {
-    -numberOfBeds: int
+  -numberOfBeds: unsigned int
 
-    +getActualRentPrice():int 
-    +getInfo(): string
+  +getActualRentPrice(): double {const}
+  +getInfo(): string {const}
 }
 
 class SuperiorRoom {
-    -viewType: ViewType
+  -viewType: ViewType
 
-    +getActualRentPrice():int 
-  +getViewType(): ViewType
-    +getInfo(): string
+  +getActualRentPrice(): double {const}
+  +getViewType(): ViewType {const}
+  +getInfo(): string {const}
 }
 
 enum ViewType  {
@@ -208,29 +218,29 @@ enum ViewType  {
 }
 
 abstract PremiumRoom {
-    #roomSize: double
-    #numberOfBathrooms: unsigned int
+  #roomSize: double
+  #numberOfBathrooms: unsigned int
 
-    +getActualRentPrice():int 
-    +getInfo(): string
+  +getActualRentPrice(): double {const}
+  +getInfo(): string {const}
 }
 
 class DeluxeRoom {
-    -hasBalcony: bool
+  -hasBalcony: bool
 
-    +getActualRentPrice():int 
-  +getHasBalcony(): bool
-    +getInfo(): string
+  +getActualRentPrice(): double {const}
+  +getHasBalcony(): bool {const}
+  +getInfo(): string {const}
 }
 
 class ExclusiveRoom {
-    -hasJacuzzi: bool
-    -butlerService: bool
+  -hasJaccuzzi: bool
+  -butlerService: bool
 
-    +getActualRentPrice():int
-  +getHasJaccuzzi(): bool
-  +getButlerService(): bool
-    +getInfo(): string
+  +getActualRentPrice(): double {const}
+  +getHasJaccuzzi(): bool {const}
+  +getButlerService(): bool {const}
+  +getInfo(): string {const}
 }
 
 note as NoteStandard
@@ -282,13 +292,13 @@ PriceConfig .. NotePriceConfig
 
 
 class RentManager {
-    +getClientRents(client:ClientPtr): RentPtr[0..*]
-    +getRoomRent(room:RoomPtr): RentPtr[0..1]
-    +findRents(predicate:RentPredicate): RentPtr[0..*]
-    +findAllRents(): RentPtr[0..*]
-    +checkClientRentBalance(client:ClientPtr): double
-    +rentRoom(client: ClientPtr, room: RoomPtr, beginTime: ptime): RentPtr
-    +returnRoom(room: RoomPtr, endTime: ptime): void
+  +getClientRents(client:ClientPtr) : RentPtr[0..*] {const}
+  +getRoomRent(room:RoomPtr) : RentPtr {const}
+  +findRents(predicate:RentPredicate) : RentPtr[0..*] {const}
+  +findAllRents() : RentPtr[0..*] {const}
+  +checkClientRentBalance(client:ClientPtr) : double {const}
+  +rentRoom(client: ClientPtr, room: RoomPtr, beginTime: boost::posix_time::ptime) : RentPtr
+  +returnRoom(room: RoomPtr, endTime: boost::posix_time::ptime) : void
 }
 
 note as NoteRentManager
@@ -299,13 +309,13 @@ end note
 RentManager .. NoteRentManager
 
 class RentRepository {
-    +get(id:unsigned int): RentPtr
-    +add(rent:RentPtr): void
-    +remove(rent:RentPtr): void
-    +report():string
-    +size():int
-    +findBy(predicate:RentPredicate):RentPtr[0..*]
-    +findAll():RentPtr[0..*]
+  +get(id:unsigned int) : RentPtr {const}
+  +add(rent:RentPtr) : void
+  +remove(rent:RentPtr) : void
+  +report() : string {const}
+  +size() : int {const}
+  +findBy(predicate:RentPredicate) : RentPtr[0..*] {const}
+  +findAll() : RentPtr[0..*] {const}
 }
 
 enum RentStatus {
@@ -314,20 +324,20 @@ enum RentStatus {
 }
 
 class Rent {
-    -id: unsigned int
-    -beginTime: ptime
-    -endTime: ptime [0..1]
-    -finalPrice: double
-    -status: RentStatus
-    +getId(): unsigned int
-    +getClient(): ClientPtr
-    +getRoom(): RoomPtr
-    +getBeginTime(): ptime
-    +getEndTime(): ptime
-    +getStatus(): RentStatus
-    +getRentCost(): double
-    +endRent(endTime: ptime): void
-    +getInfo(): string
+  -id: unsigned int
+  -beginTime: boost::posix_time::ptime
+  -endTime: boost::posix_time::ptime
+  -finalPrice: double
+  -status: RentStatus
+  +getId(): unsigned int {const}
+  +getClient(): ClientPtr {const}
+  +getRoom(): RoomPtr {const}
+  +getBeginTime(): boost::posix_time::ptime {const}
+  +getEndTime(): boost::posix_time::ptime {const}
+  +getStatus(): RentStatus {const}
+  +getRentCost(): double {const}
+  +endRent(endTime: boost::posix_time::ptime): void
+  +getInfo(): string {const}
 }
 
 note as NoteRentCost
