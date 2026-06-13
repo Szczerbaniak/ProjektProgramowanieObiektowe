@@ -1,14 +1,10 @@
 #include <boost/test/unit_test.hpp>
 #include <memory>
 
-// 1. DOŁĄCZAMY PLIKI Z ALIASAMI (Rozwiązuje błąd: undefined identifier)
 #include "model/rent/typedefs.h" 
 #include "model/room/Types.h"
-// #include "model/room/types.h" 
-// Jeśli RoomPtr jest w innym pliku (np. Types.h w folderze room), dołącz go tutaj:
 #include "model/room/RoomManager.h" 
 
-// Dołączamy Fasadę i Managery
 #include "model/core/LogicContainer.h"
 #include "model/client/ClientManager.h"
 #include "model/room/RoomManager.h"
@@ -31,32 +27,25 @@ struct LogicContainerIntegrationFixture {
 
 BOOST_FIXTURE_TEST_SUITE(LogicContainerIntegrationSuite, LogicContainerIntegrationFixture)
 
-// SCENARIUSZ 1: Pełny proces biznesowy przez Fasadę
 BOOST_AUTO_TEST_CASE(CompleteRentalFlowIntegrationTest) {
-    // 1. Rejestracja klienta
     ClientPtr client = container->getClientManager().registerClient("123456", "Jan", "Kowalski", defaultAddress, defaultType);
     BOOST_REQUIRE(client != nullptr);
 
-    // 2. Rejestracja pokoju
     RoomPtr room = container->getRoomManager().registerRoom(101, 150.0);
     BOOST_REQUIRE(room != nullptr);
 
-    // 3. Sprawdzenie, czy pokój jest wolny
     RentPtr activeRent = container->getRentManager().getRoomRent(room);
     BOOST_CHECK(activeRent == nullptr);
 
-    // 4. Dokonanie procesu wypożyczenia pokoju
     boost::posix_time::ptime now = boost::posix_time::second_clock::local_time();
     RentPtr newRent = container->getRentManager().rentRoom(client, room, now);
     BOOST_REQUIRE(newRent != nullptr);
 
-    // 5. Weryfikacja powiązania stanów
     activeRent = container->getRentManager().getRoomRent(room);
     BOOST_REQUIRE(activeRent != nullptr);
     BOOST_CHECK_EQUAL(activeRent->getClient()->getPersonalId(), "123456");
 }
 
-// SCENARIUSZ 2: Seria wypożyczeń i weryfikacja historii stanu
 BOOST_AUTO_TEST_CASE(ClientRentBalanceAndLimitsIntegrationTest) {
     ClientPtr client = container->getClientManager().registerClient("789101", "Anna", "Nowak", defaultAddress, defaultType);
     

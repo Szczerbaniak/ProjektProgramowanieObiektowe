@@ -35,8 +35,11 @@ class Address {
 }
 
 class ClientManager {
+  +ClientManager()
+  +ClientManager(repo: std::shared_ptr<ClientRepository>)
+  +~ClientManager()
   +getClient(personalID:string) : ClientPtr {const}
-  +registerClient(personalID:string, firstName:string, lastName:string, address:Address, clientType: ClientTypePtr) : ClientPtr
+  +registerClient(firstName:string, lastName:string, personalID:string, address:Address, clientType: ClientTypePtr) : ClientPtr
   +unregisterClient(personalID:string) : void
   +findClients(predicate:ClientPredicate) : ClientPtr[0..*] {const}
   +findAllClients() : ClientPtr[0..*] {const}
@@ -44,11 +47,13 @@ class ClientManager {
 }
 
 class ClientRepository {
+  +ClientRepository()
+  +~ClientRepository()
   +get(personalID:string) : ClientPtr {const}
   +add(client:ClientPtr) : void
   +remove(client:ClientPtr) : void
   +report() : string {const}
-  +size() : int
+  +size() : int {const}
   +findBy(predicate:ClientPredicate) : ClientPtr[0..*] {const}
   +findAll() : ClientPtr[0..*] {const}
 }
@@ -175,20 +180,24 @@ Platinum .. NotePlatinum
 
 
 class RoomManager {
+  +RoomManager()
+  +RoomManager(repo: std::shared_ptr<RoomRepository>)
   +getRoom(roomNumber:unsigned int) : RoomPtr {const}
   +registerRoom(roomNumber:unsigned int, basePrice:double) : RoomPtr
   +unregisterRoom(roomNumber:unsigned int) : void
-  +findRooms(predicate: RoomPredicate) : RoomPtr[0..*] {const}
+  +findRooms(predicate: const RoomPredicate&) : RoomPtr[0..*] {const}
   +findAllRooms() : RoomPtr[0..*] {const}
-} 
+}
 
 class RoomRepository {
+  +RoomRepository()
+  +~RoomRepository()
   +get(roomNumber:unsigned int) : RoomPtr {const}
   +add(room:RoomPtr) : void
-  +remove(room:Room) : void
+  +remove(room: const Room&) : void
   +report() : string {const}
-  +size() : size_t {const}
-  +findBy(predicate:RoomPredicate) : RoomPtr[0..*] {const}
+  +size() : int {const}
+  +findBy(predicate: const RoomPredicate&) : RoomPtr[0..*] {const}
   +findAll() : RoomPtr[0..*] {const}
 }
 
@@ -300,6 +309,11 @@ PriceConfig .. NotePriceConfig
 
 
 class RentManager {
+  -nextRentId: unsigned int = 1
+
+  +RentManager()
+  +RentManager(repo: std::shared_ptr<RentRepository>)
+  +~RentManager()
   +getClientRents(client:ClientPtr) : RentPtr[0..*] {const}
   +getRoomRent(room:RoomPtr) : RentPtr {const}
   +findRents(predicate:RentPredicate) : RentPtr[0..*] {const}
@@ -307,7 +321,6 @@ class RentManager {
   +checkClientRentBalance(client:ClientPtr) : double {const}
   +rentRoom(client: ClientPtr, room: RoomPtr, beginTime: boost::posix_time::ptime) : RentPtr
   +returnRoom(room: RoomPtr, endTime: boost::posix_time::ptime) : void
-  -nextRentId: unsigned int
 }
 
 note as NoteRentManager
@@ -318,11 +331,13 @@ end note
 RentManager .. NoteRentManager
 
 class RentRepository {
+  +RentRepository()
+  +~RentRepository()
   +get(id:unsigned int) : RentPtr {const}
   +add(rent:RentPtr) : void
   +remove(rent:RentPtr) : void
   +report() : string {const}
-  +size() : int
+  +size() : int {const}
   +findBy(predicate:RentPredicate) : RentPtr[0..*] {const}
   +findAll() : RentPtr[0..*] {const}
 }

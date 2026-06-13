@@ -45,37 +45,3 @@ RentManager& getRentManager() {
 };
 
 #endif //LOGICCONTAINER_H
-
-// #ifndef LOGICCONTAINER_H
-// #define LOGICCONTAINER_H
-
-// #include <memory>
-// // Musimy dołączyć pełne nagłówki, a nie tylko deklaracje wyprzedzające,
-// // ponieważ tworzymy obiekty wewnątrz tego pliku!
-// #include "model/client/ClientManager.h"
-// #include "model/room/RoomManager.h"
-// #include "model/rent/RentManager.h"
-
-// #include "model/client/ClientRepository.h"
-// #include "model/room/RoomRepository.h"
-// #include "model/rent/RentRepository.h"
-
-// class LogicContainer {
-//     private:
-//         std::shared_ptr<ClientManager> clientManager;
-//         std::shared_ptr<RoomManager> roomManager;
-//         std::shared_ptr<RentManager> rentManager;
-    
-//     public:
-//         // Konstruktor zgodny z nowym diagramem PUML - wstrzykujemy gotowe managery
-//         LogicContainer(std::shared_ptr<ClientManager> cm, 
-//                        std::shared_ptr<RentManager> rem, 
-//                        std::shared_ptr<RoomManager> rm)
-//             : clientManager(cm), rentManager(rem), roomManager(rm) {}
-    
-//         ClientManager& getClientManager() { return *clientManager; }
-//         RoomManager& getRoomManager() { return *roomManager; }
-//         RentManager& getRentManager() { return *rentManager; }
-//     };
-
-// #endif // LOGICCONTAINER_H

@@ -4,9 +4,10 @@
 #include <memory>
 #include <vector>
 #include "Types.h"
+#include "RoomRepository.h"
 
 class Room;
-class RoomRepository;
+// class RoomRepository;
 class RoomPredicate;
 
 class RoomManager {
@@ -14,7 +15,8 @@ public:
     using RoomPtr = std::shared_ptr<Room>;
 
     RoomManager();
-    explicit RoomManager(std::shared_ptr<RoomRepository> repo);
+    // explicit RoomManager(std::shared_ptr<RoomRepository> repo);
+    explicit RoomManager(RoomRepository repo);
 
     RoomPtr getRoom(unsigned int roomNumber) const;
     RoomPtr registerRoom(unsigned int roomNumber, double basePrice);
@@ -23,7 +25,9 @@ public:
     std::vector<RoomPtr> findAllRooms() const;
 
 private:
-    std::shared_ptr<RoomRepository> repository;
+    RoomRepository repository;
+
+    // std::shared_ptr<RoomRepository> repository;
 };
 
 #endif
