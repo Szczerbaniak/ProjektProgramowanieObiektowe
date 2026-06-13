@@ -11,7 +11,7 @@
 
 /**
  * @class Client
- * @brief Represents a client of the rental service.
+ * @brief Represents a client of the RoomRental service.
  *
  * This class stores all information about a client, including personal data,
  * address, and their current client type, which determines discounts.

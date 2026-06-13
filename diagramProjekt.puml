@@ -14,6 +14,14 @@ class RoomPredicate {
   +operator()(room: const Room&) : bool {abstract const}
 }
 
+class MaxPricePredicate {
+  -maxPrice: double
+  +MaxPricePredicate(price: double)
+  +operator()(room: const Room&) : bool {const}
+}
+
+MaxPricePredicate -|> RoomPredicate
+
 class LogicContainer {
   +getClientManager(): ClientManager&
   +getRentManager(): RentManager&
@@ -302,7 +310,7 @@ class RentManager {
 }
 
 note as NoteRentManager
-  Main application service for rental flow:
+  Main application service for RoomRental flow:
   1) starts rent with current room price
   2) closes rent and applies client discount
 end note

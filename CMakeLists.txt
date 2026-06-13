@@ -14,11 +14,11 @@ add_subdirectory(library)
 set(CMAKE_BUILD_TYPE Debug)
 set(CMAKE_C_FLAGS_DEBUG "-g3 -gdwarf-4")
 set(CMAKE_CXX_FLAGS_DEBUG "-g3 -gdwarf-4")
-set (-Wall -Wpedantic -Wextra)
+add_compile_options(-Wall -Wpedantic -Wextra)
 
 
 # Ustaw nazwę projektu i język na C++
-project(CarRental)
+project(RoomRental)
 enable_language(CXX)
 
 # W specjalnym pliku compile_commands.json można podejrzeć wszystkie operacje kompilatora wraz z parametrami, 
