@@ -1,6 +1,10 @@
 #include "model/rent/RentManager.h"
 #include <numeric>
 
+RentManager::RentManager(RentRepository repo)
+    : rentRepository(std::move(repo)) {}
+
+
 std::vector<RentPtr> RentManager::getClientRents(std::shared_ptr<Client> client) const {
     if (client == nullptr) return {};
     return rentRepository.findBy([&client](const RentPtr& r) {

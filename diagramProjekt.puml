@@ -48,7 +48,7 @@ class ClientRepository {
   +add(client:ClientPtr) : void
   +remove(client:ClientPtr) : void
   +report() : string {const}
-  +size() : int {const}
+  +size() : int
   +findBy(predicate:ClientPredicate) : ClientPtr[0..*] {const}
   +findAll() : ClientPtr[0..*] {const}
 }
@@ -307,6 +307,7 @@ class RentManager {
   +checkClientRentBalance(client:ClientPtr) : double {const}
   +rentRoom(client: ClientPtr, room: RoomPtr, beginTime: boost::posix_time::ptime) : RentPtr
   +returnRoom(room: RoomPtr, endTime: boost::posix_time::ptime) : void
+  -nextRentId: unsigned int
 }
 
 note as NoteRentManager
@@ -321,7 +322,7 @@ class RentRepository {
   +add(rent:RentPtr) : void
   +remove(rent:RentPtr) : void
   +report() : string {const}
-  +size() : int {const}
+  +size() : int
   +findBy(predicate:RentPredicate) : RentPtr[0..*] {const}
   +findAll() : RentPtr[0..*] {const}
 }

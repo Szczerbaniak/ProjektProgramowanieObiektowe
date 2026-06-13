@@ -64,6 +64,7 @@ set(SOURCE_TEST_FILES
         test/unit/rent/RentTest.cpp
         test/unit/rent/RentRepositoryTest.cpp
         test/unit/rent/RentManagerTest.cpp
+        test/integration/LogicContainerIntegrationTest.cpp
 )
 
 add_executable (LibraryTester ${SOURCE_TEST_FILES})
