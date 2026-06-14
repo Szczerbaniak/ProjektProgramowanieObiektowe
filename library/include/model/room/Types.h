@@ -1,5 +1,7 @@
 #ifndef TYPES_H
 #define TYPES_H
+#include <memory>
+#include <functional>
 
 /**
  * @enum ViewType
@@ -12,5 +14,7 @@ enum class ViewType
     sea,
     mountain
 };
+class Room;
+using RoomPtr = std::shared_ptr<Room>;
 
 #endif

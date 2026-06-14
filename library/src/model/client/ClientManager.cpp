@@ -1,6 +1,9 @@
 #include "model/client/ClientManager.h"
 #include "model/client/ClientTypePolicy.h"
 
+ClientManager::ClientManager(ClientRepository repo)
+    : clientRepository(std::move(repo)) {}
+
 ClientPtr ClientManager::getClient(const std::string& personalID) const {
     return clientRepository.get(personalID);
 }

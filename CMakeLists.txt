@@ -25,8 +25,18 @@ enable_language(CXX)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON) 
 set(CMAKE_VERBOSE_MAKEFILE TRUE) 
 
+find_package(Boost REQUIRED COMPONENTS date_time)
+
 # Uwzględnij podprojekt znajdujący się w podkatalogu program. Musi być w nim plik CMakeLists.txt
 add_subdirectory(program)
+add_executable(RoomRental program/src/main.cpp)
+target_link_libraries(RoomRental PRIVATE 
+    Library 
+    Boost::date_time
+)
+
+# 3. Wskazujemy, gdzie kompilator ma szukać plików nagłówkowych dla Fasady (np. "model/core/LogicContainer.h")
+target_include_directories(RoomRental PRIVATE ${CMAKE_SOURCE_DIR}/library/include)
 
 # Włączenie testów powoduje pojawienie się celu test w Makefiles
 enable_testing()

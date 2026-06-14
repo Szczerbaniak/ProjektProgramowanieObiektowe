@@ -24,6 +24,8 @@ public:
      * @brief Default constructor.
      */
     ClientManager() = default;
+    explicit ClientManager(ClientRepository repo);
+
 
     /**
      * @brief Default destructor.

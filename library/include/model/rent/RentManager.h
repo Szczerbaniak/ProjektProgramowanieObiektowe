@@ -19,6 +19,8 @@
 class RentManager {
 private:
     RentRepository rentRepository;
+    // std::shared_ptr<RoomRepository> rentRepository;
+
     unsigned int nextRentId = 1;
 
 public:
@@ -26,6 +28,8 @@ public:
      * @brief Default constructor
      */
     RentManager() = default;
+    explicit RentManager(RentRepository repo);
+
 
     /**
      * @brief Default destructor

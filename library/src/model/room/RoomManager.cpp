@@ -7,37 +7,35 @@
 #include <memory>
 
 RoomManager::RoomManager()
-    : repository(std::make_shared<RoomRepository>()) {}
+    : repository(RoomRepository()) {}
 
-RoomManager::RoomManager(std::shared_ptr<RoomRepository> repo)
+RoomManager::RoomManager(RoomRepository repo)
     : repository(std::move(repo)) {}
 
 RoomManager::RoomPtr RoomManager::getRoom(unsigned int roomNumber) const {
-    return repository ? repository->get(roomNumber) : nullptr;
+    return repository.get(roomNumber);
 }
 
 RoomManager::RoomPtr RoomManager::registerRoom(unsigned int roomNumber, double basePrice) {
-    if (!repository) repository = std::make_shared<RoomRepository>();
-    auto existing = repository->get(roomNumber);
+    auto existing = repository.get(roomNumber);
     if (existing) return existing;
 
     auto room = std::make_shared<StandardRoom>(roomNumber, basePrice, 1);
-    repository->add(room);
+    repository.add(room);
     return room;
 }
 
 void RoomManager::unregisterRoom(unsigned int roomNumber) {
-    if (!repository) return;
-    auto room = repository->get(roomNumber);
-    if (room) repository->remove(*room);
+    auto room = repository.get(roomNumber);
+    if (room) {
+        repository.remove(*room); 
+    }
 }
 
 std::vector<RoomManager::RoomPtr> RoomManager::findRooms(const RoomPredicate& predicate) const {
-    if (!repository) return {};
-    return repository->findBy(predicate);
+    return repository.findBy(predicate);
 }
 
 std::vector<RoomManager::RoomPtr> RoomManager::findAllRooms() const {
-    if (!repository) return {};
-    return repository->findAll();
+    return repository.findAll();
 }
