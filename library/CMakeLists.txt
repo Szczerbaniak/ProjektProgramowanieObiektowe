@@ -29,6 +29,9 @@ set(SOURCE_FILES
         src/model/rent/Rent.cpp
         src/model/rent/RentRepository.cpp
         src/model/rent/RentManager.cpp
+
+        # Exceptions
+        include/model/core/LogicContainer.h
 )
 
 add_library(Library ${SOURCE_FILES})

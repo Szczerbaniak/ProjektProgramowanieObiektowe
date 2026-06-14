@@ -1,7 +1,7 @@
 @startuml
 
 hide empty members
-class "typedefs" as Typedefs {
+class "typedefs" as Typedefs <<utility>> {
   +ClientPtr = shared_ptr<Client>
   +ClientPredicate = function<bool(ClientPtr)>
   +RoomPtr = shared_ptr<Room>
@@ -11,6 +11,7 @@ class "typedefs" as Typedefs {
 }
 
 class RoomPredicate {
+  +~RoomPredicate()
   +operator()(room: const Room&) : bool {abstract const}
 }
 
@@ -23,6 +24,7 @@ class MaxPricePredicate {
 MaxPricePredicate -|> RoomPredicate
 
 class LogicContainer {
+  +LogicContainer()
   +getClientManager(): ClientManager&
   +getRentManager(): RentManager&
   +getRoomManager(): RoomManager&
@@ -32,14 +34,18 @@ class Address {
   -city: string
   -street: string
   -postalCode: string
+  +Address(city: string, street: string, postal_code: string)
+  +getCity(): string {const}
+  +getStreet(): string {const}
+  +getPostalCode(): string {const}
 }
 
 class ClientManager {
   +ClientManager()
-  +ClientManager(repo: std::shared_ptr<ClientRepository>)
+  +<<explicit>> ClientManager(repo: ClientRepository)
   +~ClientManager()
   +getClient(personalID:string) : ClientPtr {const}
-  +registerClient(firstName:string, lastName:string, personalID:string, address:Address, clientType: ClientTypePtr) : ClientPtr
+  +registerClient(personalID:string, firstName:string, lastName:string, address:Address, clientType: ClientTypePtr) : ClientPtr
   +unregisterClient(personalID:string) : void
   +findClients(predicate:ClientPredicate) : ClientPtr[0..*] {const}
   +findAllClients() : ClientPtr[0..*] {const}
@@ -66,9 +72,10 @@ class Client {
   -numberOfRentTimes: int = 0
   -clientTypePtr: ClientTypePtr
 
+  +Client(personal_id: string, first_name: string, last_name: string, address: Address, number_of_rent_times: int, client_type_ptr: ClientTypePtr)
   +getInfo(): string {const}
   +getFullInfo(): string {const}
-  +setClientType(clientType:ClientTypePtr): void
+  +setClientType(clientTypePtr:ClientTypePtr): void
   +getNumberOfRentTimes(): int {const}
   +incrementRentCount(): void
   +applyDiscountPrice(price:double): double
@@ -100,8 +107,8 @@ note as NotePolicy
 end note
 ClientTypePolicy .. NotePolicy
 
-
 interface ClientType {
+    +~ClientType()
     +getRequiredRentCount(): int
     +applyDiscountPrice(price:double): double
     +getInfo(): string
@@ -178,10 +185,9 @@ note as NotePlatinum
 end note
 Platinum .. NotePlatinum
 
-
 class RoomManager {
   +RoomManager()
-  +RoomManager(repo: std::shared_ptr<RoomRepository>)
+  +<<explicit>> RoomManager(repo: RoomRepository)
   +getRoom(roomNumber:unsigned int) : RoomPtr {const}
   +registerRoom(roomNumber:unsigned int, basePrice:double) : RoomPtr
   +unregisterRoom(roomNumber:unsigned int) : void
@@ -193,19 +199,20 @@ class RoomRepository {
   +RoomRepository()
   +~RoomRepository()
   +get(roomNumber:unsigned int) : RoomPtr {const}
-  +add(room:RoomPtr) : void
+  +add(room: const RoomPtr&) : void
   +remove(room: const Room&) : void
   +report() : string {const}
-  +size() : int {const}
+  +size() : std::size_t {const}
   +findBy(predicate: const RoomPredicate&) : RoomPtr[0..*] {const}
   +findAll() : RoomPtr[0..*] {const}
 }
-
 
 abstract Room {
   #roomNumber: unsigned int
   #basePrice: double
 
+  #Room(roomNumber: unsigned int, basePrice: double)
+  +~Room()
   +getActualRentPrice(): double {const}
   +getInfo(): string {const}
   +getRoomNumber(): unsigned int {const}
@@ -238,6 +245,7 @@ abstract PremiumRoom {
   #roomSize: double
   #numberOfBathrooms: unsigned int
 
+  #PremiumRoom(roomNumber: unsigned int, basePrice: double, roomSize: double, numberOfBathrooms: unsigned int)
   +getActualRentPrice(): double {const}
   +getInfo(): string {const}
 }
@@ -290,7 +298,6 @@ note as NoteExclusive
 end note
 ExclusiveRoom::getActualRentPrice .. NoteExclusive
 
-
 class PriceConfig <<utility>> {
     + {static} BALCONY_FEE: double = 50.0
     + {static} JACUZZI_FEE: double = 150.0
@@ -307,12 +314,11 @@ note as NotePriceConfig
 end note
 PriceConfig .. NotePriceConfig
 
-
 class RentManager {
   -nextRentId: unsigned int = 1
 
   +RentManager()
-  +RentManager(repo: std::shared_ptr<RentRepository>)
+  +<<explicit>> RentManager(repo: RentRepository)
   +~RentManager()
   +getClientRents(client:ClientPtr) : RentPtr[0..*] {const}
   +getRoomRent(room:RoomPtr) : RentPtr {const}
@@ -353,6 +359,8 @@ class Rent {
   -endTime: boost::posix_time::ptime
   -finalPrice: double
   -status: RentStatus
+
+  +Rent(id: unsigned int, client: ClientPtr, room: RoomPtr, beginTime: boost::posix_time::ptime)
   +getId(): unsigned int {const}
   +getClient(): ClientPtr {const}
   +getRoom(): RoomPtr {const}
@@ -362,6 +370,47 @@ class Rent {
   +getRentCost(): double {const}
   +endRent(endTime: boost::posix_time::ptime): void
   +getInfo(): string {const}
+}
+
+package "Exceptions" {
+  class std::logic_error {
+  }
+
+  class HotelException {
+    +HotelException(message: string)
+  }
+
+  class ElementNotFoundException {
+    +ElementNotFoundException(msg: string)
+  }
+
+  class RoomAlreadyRentedException {
+    +RoomAlreadyRentedException(msg: string)
+  }
+  
+  class ClientHasActiveRentsException {
+    +ClientHasActiveRentsException(msg: string)
+  }
+
+  class ClientAlreadyExistsException {
+    +ClientAlreadyExistsException(msg: string)
+  }
+
+  class RoomAlreadyExistsException {
+    +RoomAlreadyExistsException(msg: string)
+  }
+
+  class UnsupportedViewTypeException {
+    +UnsupportedViewTypeException(msg: string)
+  }
+
+  std::logic_error <|-- HotelException
+  HotelException <|-- ElementNotFoundException
+  HotelException <|-- RoomAlreadyRentedException
+  HotelException <|-- ClientHasActiveRentsException
+  HotelException <|-- ClientAlreadyExistsException
+  HotelException <|-- RoomAlreadyExistsException
+  HotelException <|-- UnsupportedViewTypeException
 }
 
 note as NoteRentCost
@@ -374,7 +423,6 @@ end note
 Rent::getRentCost .. NoteRentCost
 
 
-
 LogicContainer "1" *--> "1" ClientManager
 LogicContainer "1" *--> "1" RentManager
 LogicContainer "1" *--> "1" RoomManager
@@ -383,10 +431,10 @@ ClientManager "1" *--> "1" ClientRepository
 ClientManager ..> ClientPredicate
 ClientManager ..> Client
 
-ClientRepository "1" --> "0..*" Client
+ClientRepository "1" o--> "0..*" Client
 ClientRepository ..> ClientPredicate
 
-Client "1" --> "1" ClientType
+Client "1" o--> "1" ClientType
 Client "1" *--> "1" Address
 
 ClientManager ..> ClientTypePolicy
@@ -398,12 +446,11 @@ ClientType <|.. Silver
 ClientType <|.. Gold
 ClientType <|.. Platinum
 
-
 RoomManager ..> Room
 RoomManager ..> RoomPredicate
 RoomManager "1" *--> "1" RoomRepository
 
-RoomRepository "1" --> "0..*" Room
+RoomRepository "1" o--> "0..*" Room
 RoomRepository ..> RoomPredicate
 
 Room <|-- StandardRoom
@@ -419,18 +466,17 @@ DeluxeRoom ..> PriceConfig : uses
 ExclusiveRoom ..> PriceConfig : uses
 SuperiorRoom ..> PriceConfig : uses
 
-
 RentManager ..> Client
 RentManager ..> RentPredicate
 RentManager "1" *--> "1" RentRepository
 RentManager ..> Rent
 RentManager ..> Room
 
-RentRepository "1" --> "0..*" Rent
+RentRepository "1" o--> "0..*" Rent
 RentRepository ..> RentPredicate
 
-Rent "0..*" --> "1" Client
-Rent "0..*" --> "1" Room
-Rent "1" --> "1" RentStatus
+Rent "0..*" o--> "1" Client
+Rent "0..*" o--> "1" Room
+Rent "1" *--> "1" RentStatus
 
 @enduml

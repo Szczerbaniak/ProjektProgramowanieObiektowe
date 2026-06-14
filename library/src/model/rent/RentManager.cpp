@@ -1,4 +1,5 @@
 #include "model/rent/RentManager.h"
+#include "model/core/Exceptions.h"
 #include <numeric>
 
 RentManager::RentManager(RentRepository repo)
@@ -40,9 +41,9 @@ double RentManager::checkClientRentBalance(std::shared_ptr<Client> client) const
 }
 
 RentPtr RentManager::rentRoom(std::shared_ptr<Client> client, std::shared_ptr<Room> room, boost::posix_time::ptime beginTime) {
-    if (client == nullptr || room == nullptr) return nullptr;
+    if (client == nullptr || room == nullptr) throw std::invalid_argument("Client or Room is null.");;
     if (getRoomRent(room) != nullptr) {
-        return nullptr; // Pokój jest już wynajęty
+        throw RoomAlreadyRentedException("Cannot rent. Room is already occupied.");; // Pokój jest już wynajęty
     }
 
     RentPtr newRent = std::make_shared<Rent>(nextRentId++, client, room, beginTime);
@@ -52,8 +53,9 @@ RentPtr RentManager::rentRoom(std::shared_ptr<Client> client, std::shared_ptr<Ro
 
 void RentManager::returnRoom(std::shared_ptr<Room> room, boost::posix_time::ptime endTime) {
     RentPtr rent = getRoomRent(room);
-    if (rent == nullptr) return; // Pokój nie jest wynajęty
-
+    if (rent == nullptr) {
+        throw ElementNotFoundException("No active rent found for this room.");
+    }
     rent->endRent(endTime);
     rent->getClient()->incrementRentCount();
 }
