@@ -1,5 +1,6 @@
 #include "model/client/ClientManager.h"
 #include "model/client/ClientTypePolicy.h"
+#include "model/core/Exceptions.h"
 
 ClientManager::ClientManager(ClientRepository repo)
     : clientRepository(std::move(repo)) {}
@@ -10,7 +11,7 @@ ClientPtr ClientManager::getClient(const std::string& personalID) const {
 
 ClientPtr ClientManager::registerClient(const std::string& personalID, const std::string& firstName, const std::string& lastName, const Address& address, std::shared_ptr<ClientType> clientType) {
     if (clientRepository.get(personalID) != nullptr) {
-        return nullptr; // Client already exists
+        throw ClientAlreadyExistsException("Client with ID " + personalID + " already exists.");
     }
 
     ClientPtr newClient = std::make_shared<Client>(personalID, firstName, lastName, address, 0, clientType);
@@ -22,6 +23,8 @@ void ClientManager::unregisterClient(const std::string& personalID) {
     ClientPtr client = clientRepository.get(personalID);
     if (client != nullptr) {
         clientRepository.remove(client);
+    } else {
+        throw ElementNotFoundException(" Client doesnt exist");
     }
 }
 
@@ -34,7 +37,9 @@ std::vector<ClientPtr> ClientManager::findAllClients() const {
 }
 
 void ClientManager::changeClientType(ClientPtr client) {
-    if (client == nullptr) return;
+    if (client == nullptr) {
+        throw std::invalid_argument("Client pointer cannot be null.");
+    };
 
     int rentCount = client->getNumberOfRentTimes();
     auto newType = ClientTypePolicy::calculateType(rentCount);

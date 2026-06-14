@@ -3,8 +3,10 @@
 #include "model/room/Room.h"
 #include "model/room/StandardRoom.h"
 #include "model/room/RoomPredicate.h"
+#include "model/core/Exceptions.h"
 
 #include <memory>
+#include <algorithm>
 
 RoomManager::RoomManager()
     : repository(RoomRepository()) {}
@@ -17,8 +19,14 @@ RoomManager::RoomPtr RoomManager::getRoom(unsigned int roomNumber) const {
 }
 
 RoomManager::RoomPtr RoomManager::registerRoom(unsigned int roomNumber, double basePrice) {
-    auto existing = repository.get(roomNumber);
-    if (existing) return existing;
+    auto rooms = findAllRooms();
+    auto it = std::find_if(rooms.begin(), rooms.end(), [roomNumber](RoomPtr r) { 
+        return r && r->getRoomNumber() == roomNumber; 
+    });
+
+    if (it != rooms.end()) {
+        throw RoomAlreadyExistsException("Room already exists");
+    }
 
     auto room = std::make_shared<StandardRoom>(roomNumber, basePrice, 1);
     repository.add(room);
@@ -29,6 +37,8 @@ void RoomManager::unregisterRoom(unsigned int roomNumber) {
     auto room = repository.get(roomNumber);
     if (room) {
         repository.remove(*room); 
+    } else {
+        throw ElementNotFoundException("Room not found in repository");
     }
 }
 

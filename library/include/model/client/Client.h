@@ -54,13 +54,13 @@ public:
      * @brief Get basic information about the client.
      * @return std::string A string with the client's first name, last name, and personal ID.
      */
-    std::string getInfo();
+    std::string getInfo() const;
 
     /**
      * @brief Get full information about the client.
      * @return std::string A string with all client details.
      */
-    std::string getFullInfo();
+    std::string getFullInfo() const;
 
     /**
      * @brief Set the client's type.
@@ -72,7 +72,7 @@ public:
      * @brief Get the number of times the client has rented.
      * @return int The number of rents.
      */
-    int getNumberOfRentTimes();
+    int getNumberOfRentTimes() const;
 
     /**
      * @brief Increments the number of rents by one.

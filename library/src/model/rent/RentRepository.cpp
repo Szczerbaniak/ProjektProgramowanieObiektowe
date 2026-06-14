@@ -1,4 +1,5 @@
 #include "model/rent/RentRepository.h"
+#include "model/core/Exceptions.h"
 #include <algorithm>
 #include <sstream>
 
@@ -10,17 +11,28 @@ RentPtr RentRepository::get(unsigned int id) const {
     if (it != rents.end()) {
         return *it;
     }
-    return nullptr;
+    throw ElementNotFoundException("Rent not found in repository.");
 }
 
 void RentRepository::add(RentPtr rent) {
-    if (rent != nullptr && get(rent->getId()) == nullptr) {
-        rents.push_back(rent);
+    if (rent == nullptr) {
+        throw std::invalid_argument("Rent pointer cannot be null.");
     }
+
+    auto it = std::find_if(rents.begin(), rents.end(), [&rent](RentPtr r) {
+        return r->getId() == rent->getId();
+    });
+
+    if (it != rents.end()) {
+        throw HotelException("Cannot add rent, it already exists"); 
+    }
+    rents.push_back(rent);
 }
 
 void RentRepository::remove(RentPtr rent) {
-    if (rent == nullptr) return;
+    if (rent == nullptr) {
+        throw std::invalid_argument("Rent pointer cannot be null.");
+    }
     rents.erase(std::remove_if(rents.begin(), rents.end(), [&rent](RentPtr r) {
         return r->getId() == rent->getId();
     }), rents.end());

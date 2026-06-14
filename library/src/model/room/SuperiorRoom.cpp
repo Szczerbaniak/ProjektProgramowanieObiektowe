@@ -1,5 +1,6 @@
 #include "model/room/SuperiorRoom.h"
 #include "model/room/PriceConfig.h"
+#include "model/core/Exceptions.h"
 #include <stdexcept>
 
 namespace {
@@ -15,7 +16,7 @@ double getViewFeeForType(ViewType viewType) {
     case ViewType::mountain:
         return PriceConfig::VIEW_MOUNTAIN_FEE;
     default:
-        throw std::logic_error("Unsupported view type");
+        throw UnsupportedViewTypeException("Unsupported view type in SuperiorRoom");
     }
 }
 
@@ -30,7 +31,7 @@ std::string getViewNameForType(ViewType viewType) {
     case ViewType::mountain:
         return "mountain";
     default:
-        throw std::logic_error("Unsupported view type");
+        throw UnsupportedViewTypeException("Unsupported view type in SuperiorRoom");
     }
 }
 } 

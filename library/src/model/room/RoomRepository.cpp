@@ -1,6 +1,7 @@
 #include "model/room/RoomRepository.h"
 #include "model/room/Room.h"
 #include "model/room/RoomPredicate.h"
+#include "model/core/Exceptions.h"
 
 #include <sstream>
 #include <algorithm>
@@ -9,15 +10,24 @@ RoomRepository::RoomPtr RoomRepository::get(unsigned int roomNumber) const {
     for (const auto& room : rooms) {
         if (room && room->getRoomNumber() == roomNumber) return room;
     }
+    throw ElementNotFoundException("Room not found.");
     return nullptr;
 }
 
 void RoomRepository::add(const RoomPtr& room) {
-    if (!room) return;
+    if (!room) throw std::invalid_argument("Room pointer cannot be null.");
 
-    auto existing = get(room->getRoomNumber());
-    if (existing) return;
+
+    auto it = std::find_if(rooms.begin(), rooms.end(), [&room](const RoomPtr& r) {
+        return r && r->getRoomNumber() == room->getRoomNumber();
+    });
+
+    if (it != rooms.end()) {
+        throw RoomAlreadyExistsException("Room already exists");
+    }
+    
     rooms.push_back(room);
+
 }
 
 void RoomRepository::remove(const Room& room) {
