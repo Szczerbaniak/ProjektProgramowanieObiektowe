@@ -4,6 +4,7 @@
 #include "model/room/StandardRoom.h"
 #include "model/client/Normal.h"
 #include "model/rent/typedefs.h"
+#include "model/core/Exceptions.h"
 
 struct TestRentRepository {
     RentRepository repo;
@@ -31,14 +32,14 @@ BOOST_AUTO_TEST_CASE(AddAndGetRent) {
     BOOST_REQUIRE_EQUAL(found->getId(), 1);
 }
 
-BOOST_AUTO_TEST_CASE(AddNullRentDoesNotIncreaseSize) {
-    repo.add(nullptr);
+BOOST_AUTO_TEST_CASE(AddNullRentThrows) {
+    BOOST_REQUIRE_THROW(repo.add(nullptr), std::invalid_argument);
     BOOST_REQUIRE_EQUAL(repo.size(), 0);
 }
 
-BOOST_AUTO_TEST_CASE(AddExistingRentDoesNotDuplicate) {
+BOOST_AUTO_TEST_CASE(AddExistingRentThrows) {
     repo.add(rent1);
-    repo.add(rent1);
+    BOOST_REQUIRE_THROW(repo.add(rent1), HotelException);
     BOOST_REQUIRE_EQUAL(repo.size(), 1);
 }
 
@@ -49,7 +50,7 @@ BOOST_AUTO_TEST_CASE(RemoveRent) {
 
     repo.remove(rent1);
     BOOST_REQUIRE_EQUAL(repo.size(), 1);
-    BOOST_REQUIRE(repo.get(1) == nullptr);
+    BOOST_REQUIRE_THROW(repo.get(1), ElementNotFoundException);
     BOOST_REQUIRE(repo.get(2) != nullptr);
 }
 

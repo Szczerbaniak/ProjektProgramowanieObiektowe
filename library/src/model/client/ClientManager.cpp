@@ -1,6 +1,7 @@
 #include "model/client/ClientManager.h"
 #include "model/client/ClientTypePolicy.h"
 #include "model/core/Exceptions.h"
+#include <algorithm>
 
 ClientManager::ClientManager(ClientRepository repo)
     : clientRepository(std::move(repo)) {}
@@ -10,7 +11,12 @@ ClientPtr ClientManager::getClient(const std::string& personalID) const {
 }
 
 ClientPtr ClientManager::registerClient(const std::string& personalID, const std::string& firstName, const std::string& lastName, const Address& address, std::shared_ptr<ClientType> clientType) {
-    if (clientRepository.get(personalID) != nullptr) {
+    auto clients = clientRepository.findAll();
+    auto it = std::find_if(clients.begin(), clients.end(), [&personalID](const ClientPtr& c) {
+        return c->getPersonalId() == personalID;
+    });
+
+    if (it != clients.end()) {
         throw ClientAlreadyExistsException("Client with ID " + personalID + " already exists.");
     }
 

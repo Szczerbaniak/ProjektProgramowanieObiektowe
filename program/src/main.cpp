@@ -2,16 +2,13 @@
 #include <fstream>
 #include <memory>
 #include <boost/date_time/posix_time/posix_time.hpp>
-
 #include "model/core/LogicContainer.h"
 #include "model/client/ClientManager.h"
 #include "model/room/RoomManager.h"
 #include "model/rent/RentManager.h"
-
 #include "model/rent/typedefs.h"
 #include "model/client/Normal.h"
 #include "model/client/Address.h"
-
 std::string ptime_to_string(const boost::posix_time::ptime& t) {
     return boost::posix_time::to_simple_string(t);
 }

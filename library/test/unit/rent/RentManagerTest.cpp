@@ -5,6 +5,7 @@
 #include "model/client/Normal.h"
 #include "model/client/typedefs.h"
 #include "model/room/Types.h"
+#include "model/core/Exceptions.h"
 #include <memory>
 
 struct TestRentManager {
@@ -35,9 +36,8 @@ BOOST_AUTO_TEST_CASE(RentRoomSuccessfully) {
 
 BOOST_AUTO_TEST_CASE(RentAlreadyRentedRoomFails) {
     manager.rentRoom(client, room1, startTime);
-    RentPtr secondRent = manager.rentRoom(client, room1, startTime + boost::posix_time::hours(1));
+    BOOST_REQUIRE_THROW(manager.rentRoom(client, room1, startTime + boost::posix_time::hours(1)), RoomAlreadyRentedException);
 
-    BOOST_REQUIRE(secondRent == nullptr);
     BOOST_REQUIRE_EQUAL(manager.findAllRents().size(), 1);
 }
 

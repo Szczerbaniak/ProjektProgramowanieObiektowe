@@ -3,6 +3,7 @@
 #include "model/client/Client.h"
 #include "model/client/Address.h"
 #include "model/client/Normal.h"
+#include "model/core/Exceptions.h"
 
 struct TestClientRepository {
     ClientRepository repo;
@@ -28,14 +29,14 @@ BOOST_AUTO_TEST_CASE(AddAndGetClient) {
     BOOST_REQUIRE_EQUAL(found->getFirstName(), "Jan");
 }
 
-BOOST_AUTO_TEST_CASE(AddNullClientDoesNotIncreaseSize) {
-    repo.add(nullptr);
+BOOST_AUTO_TEST_CASE(AddNullClientThrows) {
+    BOOST_REQUIRE_THROW(repo.add(nullptr), std::invalid_argument);
     BOOST_REQUIRE_EQUAL(repo.size(), 0);
 }
 
-BOOST_AUTO_TEST_CASE(AddExistingClientDoesNotDuplicate) {
+BOOST_AUTO_TEST_CASE(AddExistingClientThrows) {
     repo.add(client1);
-    repo.add(client1);
+    BOOST_REQUIRE_THROW(repo.add(client1), ClientAlreadyExistsException);
     BOOST_REQUIRE_EQUAL(repo.size(), 1);
 }
 
@@ -46,7 +47,7 @@ BOOST_AUTO_TEST_CASE(RemoveClient) {
 
     repo.remove(client1);
     BOOST_REQUIRE_EQUAL(repo.size(), 1);
-    BOOST_REQUIRE(repo.get("12345") == nullptr);
+    BOOST_REQUIRE_THROW(repo.get("12345"), ElementNotFoundException);
     BOOST_REQUIRE(repo.get("67890") != nullptr);
 }
 

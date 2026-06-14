@@ -2,6 +2,7 @@
 #include "model/room/Room.h"
 #include "model/room/RoomManager.h"
 #include "model/room/RoomPredicate.h"
+#include "model/core/Exceptions.h"
 
 BOOST_AUTO_TEST_SUITE(RoomManagerTest)
 
@@ -16,7 +17,7 @@ BOOST_AUTO_TEST_CASE(RegisterGetUnregister) {
     BOOST_REQUIRE(got);
 
     mgr.unregisterRoom(901);
-    BOOST_REQUIRE(!mgr.getRoom(901));
+    BOOST_REQUIRE_THROW(mgr.getRoom(901), ElementNotFoundException);
 }
 
 BOOST_AUTO_TEST_CASE(FindRoomsByPredicate) {

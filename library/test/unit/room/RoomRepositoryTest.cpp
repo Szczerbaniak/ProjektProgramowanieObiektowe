@@ -2,6 +2,7 @@
 #include "model/room/RoomRepository.h"
 #include "model/room/StandardRoom.h"
 #include "model/room/RoomPredicate.h"
+#include "model/core/Exceptions.h"
 
 BOOST_AUTO_TEST_SUITE(RoomRepositoryTest)
 
@@ -20,7 +21,7 @@ BOOST_AUTO_TEST_CASE(PreventDuplicateAdd) {
     RoomRepository repo;
     auto r1 = std::make_shared<StandardRoom>(101, 100.0, 2);
     repo.add(r1);
-    repo.add(r1);
+    BOOST_REQUIRE_THROW(repo.add(r1), RoomAlreadyExistsException);
 
     BOOST_REQUIRE_EQUAL(repo.size(), 1);
 }
@@ -33,7 +34,7 @@ BOOST_AUTO_TEST_CASE(RemoveRoom) {
 
     repo.remove(*r1);
     BOOST_REQUIRE_EQUAL(repo.size(), 0);
-    BOOST_REQUIRE(!repo.get(201));
+    BOOST_REQUIRE_THROW(repo.get(201), ElementNotFoundException);
 }
 
 BOOST_AUTO_TEST_CASE(FindByMaxPrice) {
